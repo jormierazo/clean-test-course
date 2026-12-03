@@ -16,7 +16,7 @@ jobs:
       - name: Run pycharm security test
         uses: tonybaloney/pycharm-security@1.25.1
   
-needs: [security_test]
+  needs: [security_test]
   unit_test:
     runs-on: ubuntu-latest
     defaults:
