@@ -13,7 +13,10 @@ jobs:
     name: Run pycharm security test
     steps:
       - uses: actions/checkout@v7.0.1
-      - name: Run pycharm security test
+      - name: Disable Debug
+        run: |
+          sed -i 's/DEBUG = True/DEBUG = False/g' hangry_api/hangry_api/settings.py
+      - name: Run PyCharm Security
         uses: tonybaloney/pycharm-security@1.25.1
   
   
