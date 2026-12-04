@@ -31,4 +31,8 @@ jobs:
   security_test:
     needs: [deploy]
     runs-on: ubuntu-latest
-    
+    steps:
+      - name: Dynamic Application Security Scan
+        uses: zaproxy/action-baseline@v0.15.0
+        with:
+          target: 'https://hangryhippo.quantic.host/'
